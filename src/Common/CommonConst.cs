@@ -7,7 +7,11 @@ namespace Tailgrab.Common
         internal static readonly string UserProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         public static readonly string VRCHAT_APP_LOG_PATH = Path.Combine(UserProfile, @"AppData", "LocalLow", "VRChat", "VRChat");
 
-        public static string APPLICATION_LOCAL_DATA_PATH = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tailgrab");
+        // A portable.txt beside the exe keeps user files in .\userdata instead of %LOCALAPPDATA%.
+        public static string APPLICATION_LOCAL_DATA_PATH =
+            File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"))
+                ? Path.Combine(AppContext.BaseDirectory, "userdata")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tailgrab");
         public const string APPLICATION_LOCAL_DATABASE = "tailgrabV1.2.db";
         public const string ApplicationName = "Tailgrab";
         public const string CompanyName = "DeviousFox";

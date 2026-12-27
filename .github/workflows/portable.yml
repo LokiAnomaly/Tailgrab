@@ -1,0 +1,62 @@
+name: Portable build
+
+on:
+  push:
+    branches: [main, Gui-Rebase]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Publish the project, not the .sln (the .sln references an installer project).
+      # IncludeAllContentForSelfExtract=false keeps AppContext.BaseDirectory next to the exe.
+      - name: Publish
+        run: >
+          dotnet publish tailgrab.csproj -c Release -r win-x64 --self-contained -o out
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:IncludeAllContentForSelfExtract=false
+
+      - name: Assemble portable folder
+        run: |
+          New-Item -ItemType Directory -Force out/userdata/sounds, out/userdata/voices | Out-Null
+          Copy-Item src/config.json, src/NLog.config, src/pen-network-id.csv out/userdata
+          Copy-Item src/sounds/* out/userdata/sounds
+          Copy-Item src/voices/* out/userdata/voices
+          (Get-Content out/userdata/NLog.config -Raw).Replace('${specialfolder:folder=LocalApplicationData}/Tailgrab', '${basedir}/userdata') | Set-Content out/userdata/NLog.config
+          Copy-Item BuildVersion.txt, LICENSE out
+          New-Item out/portable.txt -ItemType File | Out-Null
+          $v = (Get-Content BuildVersion.txt -Raw).Trim()
+          "ZIP=Tailgrab-$v-build${{ github.run_number }}-portable-win-x64.zip" >> $env:GITHUB_ENV
+
+      - name: Zip
+        run: Compress-Archive -Path out/* -DestinationPath $env:ZIP
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tailgrab-portable
+          path: ${{ env.ZIP }}
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create $env:GITHUB_REF_NAME $env:ZIP --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
