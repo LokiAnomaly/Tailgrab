@@ -18,8 +18,7 @@ Title="Tailgrab Player Panel"
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <!-- Theme resources - make available to this window for DynamicResource bindings -->
-                <ResourceDictionary Source="/src/Resources/ThemeResources.xaml"/>
-                <ResourceDictionary Source="/src/Resources/ControlStyles.xaml"/>
+                <ResourceDictionary Source="/src/Resources/StudioTheme.xaml"/>
                 <!-- Localization dictionary (design-time and runtime) -->
                 <ResourceDictionary Source="/src/Resources/localization.en-US.xaml"/>
             </ResourceDictionary.MergedDictionaries>
@@ -36,36 +35,7 @@ Title="Tailgrab Player Panel"
             <convert:MessageBoxImageToSymbolConverter x:Key="MessageBoxImageToSymbolConverter"/>
             <convert:MessageBoxImageToColorConverter x:Key="MessageBoxImageToColorConverter"/>
 
-            <!-- Dark theme ToolBar style -->
-            <Style TargetType="{x:Type ToolBar}">
-                <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}"/>
-                <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}"/>
-            </Style>
-
-            <!-- Dark theme ToolBarTray style -->
-            <Style TargetType="{x:Type ToolBarTray}">
-                <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}"/>
-            </Style>
-
-            <!-- Dark theme Button style (for ToolBar buttons) -->
-            <Style TargetType="{x:Type Button}" x:Key="DarkThemeButton">
-                <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}"/>
-                <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}"/>
-            </Style>
-
-            <!-- Dark theme TextBlock style -->
-            <Style TargetType="{x:Type TextBlock}" x:Key="DarkThemeTextBlock">
-                <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}"/>
-            </Style>
-
-            <!-- Dark theme ComboBox style - inherits global style and template -->
-            <Style TargetType="{x:Type ComboBox}" x:Key="DarkThemeComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}"/>
-                <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}"/>
-                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}"/>
-            </Style>
+            
 
             <!-- TabItem style removed - using ControlStyles.xaml version from application resources -->
 
@@ -144,66 +114,7 @@ Title="Tailgrab Player Panel"
         </Style>
 
         <!-- Override GridViewColumnHeader to ensure proper visibility and retain resize gripper -->
-        <Style TargetType="{x:Type GridViewColumnHeader}">
-            <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}"/>
-            <Setter Property="Padding" Value="8,4"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
-                        <Grid SnapsToDevicePixels="True">
-                            <Border Name="HeaderBorder"
-                                    Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="0,0,1,1"
-                                    Padding="{TemplateBinding Padding}">
-                                <ContentPresenter Content="{TemplateBinding Content}"
-                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  RecognizesAccessKey="True"
-                                                  VerticalAlignment="Center"
-                                                  HorizontalAlignment="Left"/>
-                            </Border>
-                            <Thumb x:Name="PART_HeaderGripper"
-                                   HorizontalAlignment="Right"
-                                   Width="8"
-                                   Background="Transparent"
-                                   Cursor="SizeWE">
-                                <Thumb.Template>
-                                    <ControlTemplate TargetType="{x:Type Thumb}">
-                                        <Grid Background="Transparent">
-                                            <Border x:Name="GripperVisual"
-                                                    Width="1"
-                                                    HorizontalAlignment="Center"
-                                                    Background="{DynamicResource Brush.Border.Regular}"
-                                                    Opacity="0.55"/>
-                                        </Grid>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="GripperVisual" Property="Opacity" Value="0.95"/>
-                                            </Trigger>
-                                            <Trigger Property="IsDragging" Value="True">
-                                                <Setter TargetName="GripperVisual" Property="Background" Value="{DynamicResource Brush.Control.Foreground}"/>
-                                                <Setter TargetName="GripperVisual" Property="Opacity" Value="1"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Thumb.Template>
-                            </Thumb>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource Brush.Control.MouseOver.Background}"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="true">
-                                <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource Brush.Control.Pressed.Background}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        
         </ResourceDictionary>
     </Window.Resources>
     <!-- #endregion Window Resources -->
@@ -216,20 +127,20 @@ Title="Tailgrab Player Panel"
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <ToolBarTray IsLocked="True" Background="{DynamicResource Brush.Window.Background}">
+            <ToolBarTray IsLocked="True" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
                 <ToolBar>
-                    <Button ToolTip="OSC Enabled" Click="ToolBarClick_OSCEnabled" Style="{StaticResource DarkThemeButton}">
+                    <Button ToolTip="OSC Enabled" Click="ToolBarClick_OSCEnabled">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="16" Height="16" Fill="{Binding OscEnabledIndicatorColor}" Stroke="Black" StrokeThickness="1"/>
-                            <TextBlock Name="OSCEnablementText" Text="OSC Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold" Style="{StaticResource DarkThemeTextBlock}"/>
+                            <TextBlock Name="OSCEnablementText" Text="OSC Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
                 </ToolBar>
                 <ToolBar>
-                    <Button Content="Ch01 Out:" FontWeight="Bold" Style="{StaticResource DarkThemeButton}" Margin="12,0,0,0"/>
+                    <Button Content="Ch01 Out:" FontWeight="Bold" Margin="12,0,0,0"/>
                     <ComboBox ItemsSource="{Binding OutputDevices}"
                         SelectedItem="{Binding Channel01SelectdDevice}"
-                        Width="180" Style="{StaticResource DarkThemeComboBox}" Margin="4,0,0,0"/>
+                        Width="180" Margin="4,0,0,0"/>
                     <Slider x:Name="VolumeSlider1"
                         Minimum="0" Maximum="1"
                         Value="{Binding Channel01Volume}"
@@ -239,18 +150,18 @@ Title="Tailgrab Player Panel"
                         SmallChange="0.01"
                         VerticalAlignment="Center"
                         ValueChanged="Channel01VolumeSlider_ValueChanged"/>
-                    <Button ToolTip="Mute" Click="ToolBarClick_Channel01Mute" Style="{StaticResource DarkThemeButton}">
+                    <Button ToolTip="Mute" Click="ToolBarClick_Channel01Mute">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="16" Height="16" Fill="{Binding Channel01IndicatorColor}" Stroke="Black" StrokeThickness="1"/>
-                            <TextBlock Name="Channel01_MuteAudioText" Text="Unmuted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold" Style="{StaticResource DarkThemeTextBlock}"/>
+                            <TextBlock Name="Channel01_MuteAudioText" Text="Unmuted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
                 </ToolBar>
                 <ToolBar>
-                    <Button Content="Ch02 Out:" FontWeight="Bold" Style="{StaticResource DarkThemeButton}" Margin="12,0,0,0"/>
+                    <Button Content="Ch02 Out:" FontWeight="Bold" Margin="12,0,0,0"/>
                     <ComboBox ItemsSource="{Binding OutputDevices}"
                         SelectedItem="{Binding Channel02SelectdDevice}"
-                        Width="180" Style="{StaticResource DarkThemeComboBox}" Margin="4,0,0,0"/>
+                        Width="180" Margin="4,0,0,0"/>
                     <Slider x:Name="Channel02VolumeSlider"
                         Minimum="0" Maximum="1"
                         Value="{Binding Channel02Volume}"
@@ -260,22 +171,22 @@ Title="Tailgrab Player Panel"
                         SmallChange="0.01"
                         VerticalAlignment="Center"
                         ValueChanged="Channel02VolumeSlider_ValueChanged"/>
-                    <Button ToolTip="Mute" Click="ToolBarClick_Channel02Mute" Style="{StaticResource DarkThemeButton}">
+                    <Button ToolTip="Mute" Click="ToolBarClick_Channel02Mute">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="16" Height="16" Fill="{Binding Channel02IndicatorColor}" Stroke="Black" StrokeThickness="1"/>
-                            <TextBlock Name="Channel02_MuteAudioText" Text="Muted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold" Style="{StaticResource DarkThemeTextBlock}"/>
+                            <TextBlock Name="Channel02_MuteAudioText" Text="Muted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
                 </ToolBar>
                 <ToolBar>
-                    <Button Content="Voice Clone:" FontWeight="Bold" Style="{StaticResource DarkThemeButton}" Margin="12,0,0,0"/>
+                    <Button Content="Voice Clone:" FontWeight="Bold" Margin="12,0,0,0"/>
                     <ComboBox Name="VoiceCloneProfileComboBox" ItemsSource="{Binding VoiceCloneProfiles}"
                         SelectedItem="{Binding VoiceCloneProfile}"
-                        Width="180" Style="{StaticResource DarkThemeComboBox}" Margin="4,0,0,0"/>
-                    <Button Name="TTSEnableButton" ToolTip="Enable TTS" Click="ToolBarClick_TTSEnablement" Style="{StaticResource DarkThemeButton}">
+                        Width="180" Margin="4,0,0,0"/>
+                    <Button Name="TTSEnableButton" ToolTip="Enable TTS" Click="ToolBarClick_TTSEnablement">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="16" Height="16" Fill="{Binding TTSEnabledIndicatorColor}" Stroke="Black" StrokeThickness="1"/>
-                            <TextBlock Name="TTSEnableText" Text="Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold" Style="{StaticResource DarkThemeTextBlock}"/>
+                            <TextBlock Name="TTSEnableText" Text="Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
                 </ToolBar>
@@ -534,7 +445,7 @@ Title="Tailgrab Player Panel"
                                         </Image.Style>
                                     </Image>
 
-                                    <TextBlock Name="UserPofileBox" TextWrapping="Wrap" Foreground="#FFE6E6E6">
+                                    <TextBlock Name="UserPofileBox" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
                                         <TextBlock.Text>
                                             <MultiBinding StringFormat="{}User Profile:&#x0a;{0}&#x0a;&#x0a;AI Evaluation:&#x0a;{1}" Mode="OneWay">
                                                 <Binding Path="SelectedActive.Profile" Mode="OneWay" FallbackValue="" TargetNullValue=""/>
@@ -549,7 +460,7 @@ Title="Tailgrab Player Panel"
 
                             <Border Grid.Column="2" Style="{StaticResource Card}"/>
 <ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <TextBox Name="UserAlertsBox" TextWrapping="Wrap" Text="{Binding SelectedActive.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}" Background="Transparent" BorderThickness="0" Foreground="#FFE6E6E6"/>
+                                <TextBox Name="UserAlertsBox" TextWrapping="Wrap" Text="{Binding SelectedActive.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             </ScrollViewer>
                         </Grid>
                     </Grid>
@@ -806,7 +717,7 @@ Title="Tailgrab Player Panel"
                                         </Image.Style>
                                     </Image>
 
-                                    <TextBlock Name="UserPofileBoxPast" TextWrapping="Wrap" Foreground="#FFE6E6E6">
+                                    <TextBlock Name="UserPofileBoxPast" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
                                         <TextBlock.Text>
                                             <MultiBinding StringFormat="{}User Profile:&#x0a;{0}&#x0a;&#x0a;AI Evaluation:&#x0a;{1}" Mode="OneWay">
                                                 <Binding Path="SelectedPast.Profile" Mode="OneWay" FallbackValue="" TargetNullValue=""/>
@@ -821,7 +732,7 @@ Title="Tailgrab Player Panel"
 
                             <Border Grid.Column="2" Style="{StaticResource Card}"/>
 <ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <TextBox Name="UserAlertsBoxPast" Grid.Column="2" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="Transparent" BorderThickness="0" Foreground="#FFE6E6E6"/>
+                                <TextBox Name="UserAlertsBoxPast" Grid.Column="2" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             </ScrollViewer>
                         </Grid>
                     </Grid>
@@ -856,7 +767,7 @@ Title="Tailgrab Player Panel"
                         <ListView Name="PrintListView" Grid.Row="1" ItemsSource="{Binding PrintView}" Grid.ColumnSpan="5" ScrollViewer.CanContentScroll="False">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="6">
+                                    <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="6">
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
@@ -887,7 +798,7 @@ Title="Tailgrab Player Panel"
                                                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}" VerticalAlignment="Center"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Timestamp, StringFormat={}{0:u}}" VerticalAlignment="Center"/>
 
-                                                            <Border Grid.Row="0" Grid.Column="3" ClipToBounds="True" TextElement.Foreground="Black"
+                                                            <Border Grid.Row="0" Grid.Column="3" ClipToBounds="True" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                                     ToolTip="{Binding AlertInfo.IconClass}">
                                                                 <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
                                                                     <Viewbox Width="32" Height="32" 
@@ -927,7 +838,7 @@ Title="Tailgrab Player Panel"
 
                                                             <!-- Image spanning both rows -->
                                                             <Border Grid.Row="0" Grid.Column="4" Grid.RowSpan="2" 
-                                                                        BorderBrush="Gray" 
+                                                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
                                                                         BorderThickness="1" 
                                                                         Padding="2">
                                                                 <TextBlock>
@@ -977,7 +888,7 @@ Title="Tailgrab Player Panel"
                         <ListView Name="EmojiListView" Grid.Row="1" ItemsSource="{Binding EmojiView}" Grid.ColumnSpan="3" ScrollViewer.CanContentScroll="False">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="6">
+                                    <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="6">
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
@@ -1008,7 +919,7 @@ Title="Tailgrab Player Panel"
                                                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding InventoryType}" VerticalAlignment="Center"/>
                                                             <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SpawnedAt, StringFormat={}{0:u}}" VerticalAlignment="Center"/>
 
-                                                            <Border Grid.Row="0" Grid.Column="3" ClipToBounds="True" TextElement.Foreground="Black"
+                                                            <Border Grid.Row="0" Grid.Column="3" ClipToBounds="True" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                                     ToolTip="{Binding AlertInfo.IconClass}">
                                                                 <StackPanel Orientation="Horizontal" Margin="0,0,5,0">
                                                                     <Viewbox Width="32" Height="32" 
@@ -1032,7 +943,7 @@ Title="Tailgrab Player Panel"
 
                                                             <!-- Image spanning both rows -->
                                                             <Border Grid.Row="0" Grid.Column="4" Grid.RowSpan="2" 
-                                                                    BorderBrush="Gray" 
+                                                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
                                                                     BorderThickness="1" 
                                                                     Padding="2">
                                                                 <TextBlock>
@@ -1119,7 +1030,7 @@ Title="Tailgrab Player Panel"
                                 </Grid.ColumnDefinitions>
 
                                 <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="5"
-                                        BorderBrush="Gray"
+                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                                         BorderThickness="1"
                                         Padding="4"
                                         Margin="0,0,12,0"
@@ -1196,7 +1107,7 @@ Title="Tailgrab Player Panel"
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                             <ProgressBar IsIndeterminate="True" Width="100" Height="10" Margin="0,0,0,16"/>
                             <TextBlock Text="{DynamicResource UI.Tab.Common.Loading}" 
-                                       Foreground="White" 
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" 
                                        TextAlignment="Center" 
                                        FontSize="14"/>
                         </StackPanel>
@@ -1342,7 +1253,7 @@ Title="Tailgrab Player Panel"
                                         <DataGridTemplateColumn Header="{DynamicResource UI.Tab.KnownAvatars.Column.Alert}" SortMemberPath="AlertType" Width="80">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding AlertType}" Foreground="{StaticResource Brush.Control.Foreground}" />
+                                                    <TextBlock Text="{Binding AlertType}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                             <DataGridTemplateColumn.CellEditingTemplate>
@@ -1499,7 +1410,7 @@ Title="Tailgrab Player Panel"
                                                     Click="ReportGroup_Click" 
                                                     Margin="8,0,0,0"
                                                     Padding="6,2"
-                                                    Background="DarkGray" Foreground="Gray" FontWeight="Bold" 
+                                                    Background="DarkGray" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontWeight="Bold" 
                                                     IsEnabled="False"/>
                                         </StackPanel>
 
@@ -1522,7 +1433,7 @@ Title="Tailgrab Player Panel"
                                         <DataGridTemplateColumn Header="{DynamicResource UI.Tab.KnownGroups.Column.Alert}" SortMemberPath="AlertType" Width="120">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding AlertType}" Foreground="{StaticResource Brush.Control.Foreground}" />
+                                                    <TextBlock Text="{Binding AlertType}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                             <DataGridTemplateColumn.CellEditingTemplate>
@@ -1613,7 +1524,7 @@ Title="Tailgrab Player Panel"
                                                 </Style>
                                             </DataGridTextColumn.ElementStyle>
                                             <DataGridTextColumn.EditingElementStyle>
-                                                <Style TargetType="TextBox">
+                                                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
                                                     <Setter Property="HorizontalContentAlignment" Value="Right" />
                                                 </Style>
                                             </DataGridTextColumn.EditingElementStyle>
@@ -2614,7 +2525,7 @@ Title="Tailgrab Player Panel"
                                                FontSize="16" 
                                                FontWeight="Bold" 
                                                Margin="0,0,0,16"
-                                               Foreground="White"/>
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
                                     <GroupBox Header="{DynamicResource UI.Tab.Colors.Group.ColorClasses}" Grid.Row="1" Margin="0,0,0,12">
                                         <Grid Margin="8">
@@ -2636,11 +2547,11 @@ Title="Tailgrab Player Panel"
                                             </Grid.RowDefinitions>
 
                                             <!-- Header Row -->
-                                            <Label Grid.Row="0" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#FFE6E6E6"/>
-                                            <Label Grid.Row="0" Grid.Column="1" Content="{DynamicResource UI.Tab.Colors.Group.Background}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
-                                            <Label Grid.Row="0" Grid.Column="2" Content="{DynamicResource UI.Tab.Colors.Group.Foreground}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="0" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class}" HorizontalAlignment="Right" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                            <Label Grid.Row="0" Grid.Column="1" Content="{DynamicResource UI.Tab.Colors.Group.Background}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                            <Label Grid.Row="0" Grid.Column="2" Content="{DynamicResource UI.Tab.Colors.Group.Foreground}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
-                                            <Label Grid.Row="1" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Normal}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="1" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Normal}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="1" Grid.Column="1" Name="NormalBackgroundCombo" Margin="4,2" 
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedNormalBackground, Mode=TwoWay}"
@@ -2650,7 +2561,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedNormalForeground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="2" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Friends}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="2" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Friends}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="2" Grid.Column="1" Name="FriendBackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedFriendBackground, Mode=TwoWay}"
@@ -2660,7 +2571,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedFriendForeground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="3" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Selected}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="3" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Selected}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="3" Grid.Column="1" Name="SelectedBackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedSelectedBackground, Mode=TwoWay}"
@@ -2670,7 +2581,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedSelectedForeground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="4" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class01}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="4" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class01}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="4" Grid.Column="1" Name="Class01BackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedClass01Background, Mode=TwoWay}"
@@ -2680,7 +2591,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedClass01Foreground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="5" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class02}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="5" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class02}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="5" Grid.Column="1" Name="Class02BackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedClass02Background, Mode=TwoWay}"
@@ -2690,7 +2601,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedClass02Foreground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="6" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class03}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="6" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class03}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="6" Grid.Column="1" Name="Class03BackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedClass03Background, Mode=TwoWay}"
@@ -2700,7 +2611,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedClass03Foreground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="7" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class04}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="7" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Class04}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="7" Grid.Column="1" Name="Class04BackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedClass04Background, Mode=TwoWay}"
@@ -2710,7 +2621,7 @@ Title="Tailgrab Player Panel"
                                                       SelectedValue="{Binding SelectedClass04Foreground, Mode=TwoWay}"
                                                       ItemTemplate="{StaticResource SingleColorItemTemplate}"/>
 
-                                            <Label Grid.Row="8" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Staff}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#FFE6E6E6"/>
+                                            <Label Grid.Row="8" Grid.Column="0" Content="{DynamicResource UI.Tab.Colors.Group.Staff}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             <ComboBox Grid.Row="8" Grid.Column="1" Name="StaffBackgroundCombo" Margin="4,2"
                                                       ItemsSource="{Binding ColorOptions}" 
                                                       SelectedValue="{Binding SelectedStaffBackground, Mode=TwoWay}"
@@ -2821,7 +2732,7 @@ Title="Tailgrab Player Panel"
                                            FontSize="16" 
                                            FontWeight="Bold" 
                                            Margin="0,0,0,16"
-                                           Foreground="White"/>
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
                                 <!-- User ID Input Section -->
                                 <GroupBox Header="{DynamicResource UI.Tab.BanManagement.Group.UserLookup}" Grid.Row="1" Margin="0,0,0,12">
@@ -2887,7 +2798,7 @@ Title="Tailgrab Player Panel"
                                                    Name="BanMgmtUserStatusText"
                                                    VerticalAlignment="Center"
                                                    Margin="12,0,0,0"
-                                                   Foreground="Yellow"/>
+                                                   Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
                                     </Grid>
                                 </GroupBox>
 
@@ -2997,7 +2908,7 @@ Title="Tailgrab Player Panel"
                                         </Grid>
 
                                         <!-- All Groups Row -->
-                                        <Border Grid.Row="1" BorderBrush="DarkGray" BorderThickness="0,0,0,2" Padding="4" Margin="0,0,0,4" Background="#FF3E3E42">
+                                        <Border Grid.Row="1" BorderBrush="DarkGray" BorderThickness="0,0,0,2" Padding="4" Margin="0,0,0,4" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="300"/>
@@ -3033,7 +2944,7 @@ Title="Tailgrab Player Panel"
                                             <ItemsControl Name="BanMgmtGroupList">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="4" Margin="0,2">
+                                                        <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="4" Margin="0,2">
                                                             <Grid>
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="300"/>
@@ -3121,7 +3032,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30"
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                     Height="600" Width="1080"
                     MaxWidth="1080"  MaxHeight="700" 
                     CornerRadius="8" Padding="16"
@@ -3139,7 +3050,7 @@ Title="Tailgrab Player Panel"
                                Text="User Avatar Management" 
                                FontSize="20" 
                                FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- User Info Section -->
@@ -3169,7 +3080,7 @@ Title="Tailgrab Player Panel"
                                   CanUserSortColumns="True" 
                                   IsReadOnly="False"
                                   CanUserAddRows="False"
-                                  Background="#FF1E1E1E"
+                                  Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                                   RowBackground="#FF1E1E1E"
                                   AlternatingRowBackground="#FF2D2D30"
                                   RowDetailsVisibilityMode="Visible"
@@ -3179,7 +3090,7 @@ Title="Tailgrab Player Panel"
                                 <DataGridTemplateColumn Header="{DynamicResource UI.Overlay.UserAvatar.Column.Thumbnail}" Width="110">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Width="100" Height="100" BorderBrush="Gray" BorderThickness="1">
+                                            <Border Width="100" Height="100" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                                 <Image Source="{Binding ThumbnailUrl}" Width="100" Height="100" Stretch="Uniform" />
                                             </Border>
                                         </DataTemplate>
@@ -3292,7 +3203,7 @@ Title="Tailgrab Player Panel"
                             <!-- Row Details Template for Description -->
                             <DataGrid.RowDetailsTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="#FF3F3F46" BorderThickness="1" Background="#FF252526" Padding="8" Margin="0,0,0,0">
+                                    <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Padding="8" Margin="0,0,0,0">
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
@@ -3324,12 +3235,12 @@ Title="Tailgrab Player Panel"
                                             <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
                                                 <TextBlock Text="{DynamicResource UI.Overlay.UserAvatar.Column.Description}" 
                                                            FontWeight="Bold" 
-                                                           Foreground="#FFE6E6E6" 
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" 
                                                            HorizontalAlignment="Left"
                                                            Margin="0,0,0,4"/>
                                                 <TextBlock Text="{Binding Description}" 
                                                            TextWrapping="Wrap" 
-                                                           Foreground="#FFE6E6E6"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                            MaxWidth="450"
                                                            HorizontalAlignment="Left"
                                                            Margin="8,0,0,0"/>
@@ -3341,7 +3252,7 @@ Title="Tailgrab Player Panel"
 
                             <!-- Cell Style for highlighting owned groups -->
                             <DataGrid.CellStyle>
-                                <Style TargetType="DataGridCell">
+                                <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsOwnedByUser}" Value="True">
                                             <Setter Property="Background" Value="{Binding DataContext.FriendBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
@@ -3403,7 +3314,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30"
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                     Height="600"
                     Width="1080"
                     MaxWidth="1080" 
@@ -3425,7 +3336,7 @@ Title="Tailgrab Player Panel"
                                Text="User Groups Management" 
                                FontSize="20" 
                                FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- User Info Section -->
@@ -3455,13 +3366,13 @@ Title="Tailgrab Player Panel"
                                   CanUserSortColumns="True" 
                                   CanUserAddRows="False"
                                   IsReadOnly="False"
-                                  Background="#FF1E1E1E"
+                                  Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
                                   RowBackground="#FF1E1E1E"
                                   AlternatingRowBackground="#FF2D2D30"
                                   RowDetailsVisibilityMode="Visible"
                                   PreviewMouseWheel="UserGroupsDataGrid_PreviewMouseWheel">
                             <DataGrid.RowStyle>
-                                <Style TargetType="DataGridRow">
+                                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                                     <Style.Triggers>
                                         <Trigger Property="IsSelected" Value="True">
                                             <Setter Property="Background" Value="#FF404040"/>
@@ -3474,7 +3385,7 @@ Title="Tailgrab Player Panel"
                                 <DataGridTemplateColumn Header="{DynamicResource UI.Overlay.UserGroups.Column.Banner}" Width="110">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Width="100" Height="100" BorderBrush="Gray" BorderThickness="1">
+                                            <Border Width="100" Height="100" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                                 <Image Source="{Binding BannerUrl}" Width="100" Height="100" Stretch="Uniform" />
                                             </Border>
                                         </DataTemplate>
@@ -3485,7 +3396,7 @@ Title="Tailgrab Player Panel"
                                 <DataGridTemplateColumn Header="{DynamicResource UI.Overlay.UserGroups.Column.Icon}" Width="110">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Width="100" Height="100" BorderBrush="Gray" BorderThickness="1">
+                                            <Border Width="100" Height="100" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                                 <Image Source="{Binding IconUrl}" Width="100" Height="100" Stretch="Uniform" />
                                             </Border>
                                         </DataTemplate>
@@ -3575,7 +3486,7 @@ Title="Tailgrab Player Panel"
                             <!-- Row Details Template for Description and Rules -->
                             <DataGrid.RowDetailsTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="#FF3F3F46" BorderThickness="1" Background="#FF252526" Padding="8" Margin="0,0,0,0">
+                                    <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Padding="8" Margin="0,0,0,0">
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
@@ -3586,13 +3497,13 @@ Title="Tailgrab Player Panel"
                                             <StackPanel Grid.Row="0" Margin="0,0,0,8">
                                                 <TextBlock Text="{DynamicResource UI.Overlay.UserGroups.Column.Description}" 
                                                            FontWeight="Bold" 
-                                                           Foreground="#FFE6E6E6" 
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" 
                                                            MaxWidth="420"
                                                            HorizontalAlignment="Left"
                                                            Margin="0,0,0,4"/>
                                                 <TextBlock Text="{Binding Description}" 
                                                            TextWrapping="Wrap" 
-                                                           Foreground="#FFE6E6E6"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                            MaxHeight="100"
                                                            MaxWidth="420"
                                                            HorizontalAlignment="Left"
@@ -3603,13 +3514,13 @@ Title="Tailgrab Player Panel"
                                             <StackPanel Grid.Row="1">
                                                 <TextBlock Text="{DynamicResource UI.Overlay.UserGroups.Column.Rules}" 
                                                            FontWeight="Bold" 
-                                                           Foreground="#FFE6E6E6" 
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" 
                                                            MaxWidth="420"
                                                            HorizontalAlignment="Left"
                                                            Margin="0,0,0,4"/>
                                                 <TextBlock Text="{Binding Rules}" 
                                                            TextWrapping="Wrap" 
-                                                           Foreground="#FFE6E6E6"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                            MaxHeight="100"
                                                            MaxWidth="420"
                                                            HorizontalAlignment="Left"
@@ -3622,7 +3533,7 @@ Title="Tailgrab Player Panel"
 
                             <!-- Cell Style for highlighting owned groups -->
                             <DataGrid.CellStyle>
-                                <Style TargetType="DataGridCell">
+                                <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsOwnedByUser}" Value="True">
                                             <Setter Property="Background" Value="{Binding DataContext.FriendBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
@@ -3656,7 +3567,7 @@ Title="Tailgrab Player Panel"
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_REPORT_OVERLAY}" 
                 Margin="0,0,0,100"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     Width="400"
                     MaxWidth="650" 
                     MaxHeight="500" 
@@ -3679,12 +3590,12 @@ Title="Tailgrab Player Panel"
                                Text="{DynamicResource UI.Overlay.AvatarReport.Title}" 
                                FontSize="20" 
                                FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- Avatar ID -->
                     <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.AvatarId}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.AvatarId}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -3704,13 +3615,13 @@ Title="Tailgrab Player Panel"
 
                     <!-- Category -->
                     <StackPanel Grid.Row="2" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.Category}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.Category}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayAvatarReportCategoryTextBox" IsReadOnly="True" Text="Avatar"/>
                     </StackPanel>
 
                     <!-- Report Reason -->
                     <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.ReportReason}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.ReportReason}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <ComboBox Name="OverlayAvatarReportReasonComboBox" 
                                   DisplayMemberPath="DisplayName"
                                   SelectedValuePath="Value"/>
@@ -3718,7 +3629,7 @@ Title="Tailgrab Player Panel"
 
                     <!-- Report Description -->
                     <StackPanel Grid.Row="4" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.ReportDescription}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.AvatarReport.ReportDescription}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayAvatarReportDescriptionTextBox"
                                  TextWrapping="Wrap" 
                                  AcceptsReturn="True" 
@@ -3742,7 +3653,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000"                 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_REPORT_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     MaxWidth="950" MaxHeight="550" 
                     CornerRadius="8" Padding="16"
                     VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -3768,12 +3679,12 @@ Title="Tailgrab Player Panel"
                         <TextBlock Grid.Row="0" 
                                    Text="{DynamicResource UI.Overlay.ReportEmojiSticker.Title}" 
                                    FontSize="20" FontWeight="Bold" 
-                                   Foreground="#FFE6E6E6"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                    Margin="0,0,0,16"/>
 
                         <!-- User ID -->
                         <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.UserID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.UserID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -3783,7 +3694,7 @@ Title="Tailgrab Player Panel"
                                 <Label Name="OverlayUserIdError" 
                                        Grid.Column="1" 
                                        Content="Required" 
-                                       Foreground="Yellow" 
+                                       Foreground="{DynamicResource SystemFillColorCautionBrush}" 
                                        FontWeight="Bold"
                                        Margin="8,0,0,0"
                                        VerticalAlignment="Center"
@@ -3793,7 +3704,7 @@ Title="Tailgrab Player Panel"
 
                         <!-- Inventory ID -->
                         <StackPanel Grid.Row="2" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.InventoryID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.InventoryID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -3803,7 +3714,7 @@ Title="Tailgrab Player Panel"
                                 <Label Name="OverlayInventoryIdError"
                                        Grid.Column="1" 
                                        Content="Required" 
-                                       Foreground="Yellow" 
+                                       Foreground="{DynamicResource SystemFillColorCautionBrush}" 
                                        FontWeight="Bold"
                                        Margin="8,0,0,0"
                                        VerticalAlignment="Center"
@@ -3813,13 +3724,13 @@ Title="Tailgrab Player Panel"
 
                         <!-- Category -->
                         <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.Category}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.Category}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <TextBox Name="OverlayCategoryTextBox" IsReadOnly="True"/>
                         </StackPanel>
 
                         <!-- Report Type -->
                         <StackPanel Grid.Row="4" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ReportReason}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ReportReason}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <ComboBox Name="OverlayReportReasonComboBox" 
                                       DisplayMemberPath="DisplayName"
                                       SelectedValuePath="Value"/>
@@ -3827,7 +3738,7 @@ Title="Tailgrab Player Panel"
 
                         <!-- Report Description -->
                         <StackPanel Grid.Row="5" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ReportDescription}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ReportDescription}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <TextBox Name="OverlayReportDescriptionTextBox" 
                                      TextWrapping="Wrap" 
                                      AcceptsReturn="True" 
@@ -3845,12 +3756,12 @@ Title="Tailgrab Player Panel"
 
                     <!-- Right side - Image display -->
                     <Border Grid.Column="1" 
-                            BorderBrush="Gray" 
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
                             BorderThickness="2" Padding="8" 
                             VerticalAlignment="Top"                            
                             Height="250" Width="230">
                         <StackPanel>
-                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ImagePreview}" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportEmojiSticker.ImagePreview}" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Image Name="OverlayInventoryImagePreview" 
                                    Width="200" Height="200" Stretch="Uniform"/>
                         </StackPanel>
@@ -3865,7 +3776,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_REPORT_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     Width="550"
                     MaxWidth="950" 
                     MaxHeight="550" 
@@ -3896,12 +3807,12 @@ Title="Tailgrab Player Panel"
                                    Text="{DynamicResource UI.Overlay.ReportPrintsInventory.Title}" 
                                    FontSize="20" 
                                    FontWeight="Bold" 
-                                   Foreground="#FFE6E6E6"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                    Margin="0,0,0,16"/>
 
                         <!-- Print ID -->
                         <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.PrintID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.PrintID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -3911,7 +3822,7 @@ Title="Tailgrab Player Panel"
                                 <Label Name="PrintOverlayInventoryIdError" 
                                        Grid.Column="1" 
                                        Content="Required" 
-                                       Foreground="Yellow" 
+                                       Foreground="{DynamicResource SystemFillColorCautionBrush}" 
                                        FontWeight="Bold"
                                        Margin="8,0,0,0"
                                        VerticalAlignment="Center"
@@ -3921,7 +3832,7 @@ Title="Tailgrab Player Panel"
 
                         <!-- User ID -->
                         <StackPanel Grid.Row="2" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.UserID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.UserID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -3931,7 +3842,7 @@ Title="Tailgrab Player Panel"
                                 <Label Name="PrintOverlayUserIdError" 
                                        Grid.Column="1" 
                                        Content="Required" 
-                                       Foreground="Yellow" 
+                                       Foreground="{DynamicResource SystemFillColorCautionBrush}" 
                                        FontWeight="Bold"
                                        Margin="8,0,0,0"
                                        VerticalAlignment="Center"
@@ -3941,13 +3852,13 @@ Title="Tailgrab Player Panel"
 
                         <!-- Category -->
                         <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.Category}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.Category}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <TextBox Name="PrintOverlayCategoryTextBox" IsReadOnly="True"/>
                         </StackPanel>
 
                         <!-- Report Type -->
                         <StackPanel Grid.Row="4" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ReportReason}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ReportReason}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <ComboBox Name="PrintOverlayReportReasonComboBox"
                                       DisplayMemberPath="DisplayName"
                                       SelectedValuePath="Value"/>
@@ -3955,7 +3866,7 @@ Title="Tailgrab Player Panel"
 
                         <!-- Report Description -->
                         <StackPanel Grid.Row="5" Margin="0,0,0,12">
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ReportDescription}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ReportDescription}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <TextBox Name="PrintOverlayReportDescriptionTextBox" 
                                      TextWrapping="Wrap" 
                                      AcceptsReturn="True" 
@@ -3973,12 +3884,12 @@ Title="Tailgrab Player Panel"
 
                     <!-- Right side - Image display -->
                     <Border Grid.Column="1" 
-                            BorderBrush="Gray" 
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
                             BorderThickness="2" Padding="8" 
                             VerticalAlignment="Top"
                             Height="250" Width="230">
                         <StackPanel>
-                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ImagePreview}" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#FFE6E6E6"/>
+                            <Label Content="{DynamicResource UI.Overlay.ReportPrintsInventory.ImagePreview}" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Image Name="PrintOverlayInventoryImagePreview" 
                                    Width="200" Height="200" Stretch="Uniform"/>
                         </StackPanel>
@@ -3994,7 +3905,7 @@ Title="Tailgrab Player Panel"
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_REPORT_OVERLAY}" 
                 Margin="0,0,0,100"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     Width="400"
                     MaxWidth="650" 
                     MaxHeight="500" 
@@ -4017,12 +3928,12 @@ Title="Tailgrab Player Panel"
                                Text="{DynamicResource UI.Overlay.ProfileReport.Title}" 
                                FontSize="20" 
                                FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- User ID -->
                     <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.UserID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.UserID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -4042,13 +3953,13 @@ Title="Tailgrab Player Panel"
 
                     <!-- Category -->
                     <StackPanel Grid.Row="2" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.Category}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.Category}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayProfileReportCategoryTextBox" IsReadOnly="True" Text="Profile"/>
                     </StackPanel>
 
                     <!-- Report Reason -->
                     <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.ReportReason}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.ReportReason}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <ComboBox Name="OverlayProfileReportReasonComboBox" 
                                   DisplayMemberPath="DisplayName"
                                   SelectedValuePath="Value"/>
@@ -4056,7 +3967,7 @@ Title="Tailgrab Player Panel"
 
                     <!-- Report Description -->
                     <StackPanel Grid.Row="4" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.ReportDescription}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.ProfileReport.ReportDescription}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayProfileReportDescriptionTextBox"
                                  TextWrapping="Wrap" 
                                  AcceptsReturn="True" 
@@ -4082,7 +3993,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     Width="550" Height="500"
                     MaxWidth="650" MaxHeight="600" 
                     CornerRadius="8" Padding="16"
@@ -4101,12 +4012,12 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="0" 
                                Text="{DynamicResource UI.Overlay.TestProfileAIPrompt.Title}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- User ID -->
                     <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.UserID}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.UserID}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -4118,7 +4029,7 @@ Title="Tailgrab Player Panel"
 
                     <!-- Category -->
                     <StackPanel Grid.Row="2" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.Profile}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.Profile}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayTestProfileEvalProfileTextBox" 
                                  TextWrapping="Wrap" 
                                  AcceptsReturn="True" 
@@ -4129,7 +4040,7 @@ Title="Tailgrab Player Panel"
 
                     <!-- Report Reason -->
                     <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.AI_Evaluation}" FontWeight="Bold" Foreground="#FFE6E6E6"/>
+                        <Label Content="{DynamicResource UI.Overlay.TestProfileAIPrompt.AI_Evaluation}" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBox Name="OverlayTestProfileEvalEvaluationTextBox" 
                                  TextWrapping="Wrap" 
                                  AcceptsReturn="True" 
@@ -4152,7 +4063,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     Width="800" Height="600"
                     MaxWidth="1200" MaxHeight="700" 
                     CornerRadius="8" Padding="16"
@@ -4168,7 +4079,7 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="0" 
                                Text="{DynamicResource UI.Overlay.TestImageAIPrompt.Title}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- ListView for Test Images -->
@@ -4176,12 +4087,12 @@ Title="Tailgrab Player Panel"
                               Name="TestImageAIEvalListView"
                               ItemsSource="{Binding TestImageAIEvalItems}"
                               Margin="0,0,0,12"
-                              Background="#FF2D2D30"
-                              BorderBrush="#FF3F3F46" BorderThickness="1"
+                              Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                              BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
                               ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListView.ItemTemplate>
                             <DataTemplate>
-                                <Border BorderBrush="#FF3F3F46" 
+                                <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" 
                                         BorderThickness="0,0,0,1" Padding="8" Margin="0,4">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -4193,7 +4104,7 @@ Title="Tailgrab Player Panel"
                                         <!-- Image Display -->
                                         <Border Grid.Column="0" 
                                                 Width="200" Height="200"
-                                                BorderBrush="#FF3F3F46" BorderThickness="1"
+                                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
                                                 Margin="0,0,12,0">
                                             <Image Source="{Binding ImagePath}" 
                                                    Stretch="Uniform"
@@ -4202,14 +4113,14 @@ Title="Tailgrab Player Panel"
 
                                         <!-- AI Evaluation Text -->
                                         <Border Grid.Column="1"
-                                                BorderBrush="#FF3F3F46" BorderThickness="1"
+                                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
                                                 Padding="8"
-                                                Background="#FF1E1E1E">
+                                                Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
 
                                             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                                 <TextBlock Text="{Binding AIEvaluation}" 
                                                            TextWrapping="Wrap"
-                                                           Foreground="#FFE6E6E6"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                            FontFamily="Consolas" FontSize="12" 
                                                            Width="450" Height="200"/>
                                             </ScrollViewer>
@@ -4250,7 +4161,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_MESSAGE_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     MaxWidth="1080" MaxHeight="700" 
                     CornerRadius="8" Padding="16"
                     VerticalAlignment="Center" HorizontalAlignment="Center" Width="500">
@@ -4271,14 +4182,14 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
                                Text="{DynamicResource UI.Tab.Secrets.OverlayMessageTitle}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16" TextWrapping="Wrap"/>
 
                     <!-- User Id -->
                     <TextBlock Grid.Row="1" Grid.Column="0"
                                Text="{DynamicResource UI.Tab.Secrets.Group.VRCCredentials.User}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16" HorizontalAlignment="Right"/>
 
                     <TextBox Name="OverlayVRChatUserIdTextBox" 
@@ -4291,7 +4202,7 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="2" Grid.Column="0"
                                Text="{DynamicResource UI.Tab.Secrets.Group.VRCCredentials.Password}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16" HorizontalAlignment="Right"/>
 
                     <TextBox Name="OverlayVRChatPasswordTextBox" 
@@ -4304,7 +4215,7 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="3" Grid.Column="0"
                                Text="{DynamicResource UI.Tab.Secrets.Group.VRCCredentials.TwoFASeedKey}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16" HorizontalAlignment="Right"/>
 
                     <TextBox Name="OverlayVRChatTwoFASeedTextBox"  MaxLength="32"
@@ -4328,7 +4239,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_MESSAGE_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     MaxWidth="1080" MaxHeight="700" 
                     CornerRadius="8" Padding="16"
                     VerticalAlignment="Center" HorizontalAlignment="Center" Width="500">
@@ -4347,14 +4258,14 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
                                Text="{DynamicResource UI.Tab.Secrets.OverlayOTPTitle}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,16,0,16" TextWrapping="Wrap"/>
 
                     <!-- OTP Code -->
                     <TextBlock Grid.Row="1" Grid.Column="0"
                                Text="{DynamicResource UI.Tab.Secrets.Group.VRCCredentials.OTPCode}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,8,8,8" HorizontalAlignment="Right"/>
 
                     <TextBox Name="OverlayVRChatOTPTextBox" MaxLength="6"
@@ -4378,7 +4289,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_MESSAGE_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     MaxWidth="1080" MaxHeight="700" 
                     CornerRadius="8" Padding="16"
                     VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -4393,7 +4304,7 @@ Title="Tailgrab Player Panel"
                     <TextBlock Grid.Row="0" 
                                Text="{Binding OverlayMessageTitle}" 
                                FontSize="20" FontWeight="Bold" 
-                               Foreground="#FFE6E6E6"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                Margin="0,0,0,16"/>
 
                     <!-- Message -->
@@ -4419,7 +4330,7 @@ Title="Tailgrab Player Panel"
                 Background="#CC000000" 
                 Panel.ZIndex="{x:Static local:TailgrabPanelConst.ZINDEX_LEVEL_MESSAGE_OVERLAY}"
                 Visibility="Collapsed">
-            <Border Background="#FF2D2D30" 
+            <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" 
                     MaxWidth="1080" MaxHeight="700" 
                     CornerRadius="8" Padding="16"
                     VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -4446,7 +4357,7 @@ Title="Tailgrab Player Panel"
                         <TextBlock Grid.Column="1" 
                                    Text="{Binding OverlayMessageOkCancelTitle}" 
                                    FontSize="20" FontWeight="Bold" 
-                                   Foreground="#FFE6E6E6"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                    TextWrapping="Wrap"
                                    VerticalAlignment="Center"/>
                     </Grid>
@@ -4492,7 +4403,7 @@ Title="Tailgrab Player Panel"
         </Grid>
 
         <!-- #region Status Bar -->
-        <StatusBar Grid.Row="2" Background="#FF2D2D30" Foreground="#FFE6E6E6">
+        <StatusBar Grid.Row="2" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
             <StatusBarItem HorizontalAlignment="Left">
                 <TextBlock>
                     <Run Text="{DynamicResource UI.StatusBar.Instaamce}"/>

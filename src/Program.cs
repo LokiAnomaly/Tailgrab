@@ -285,14 +285,10 @@ public class App
         // Start WPF application and show the TailgrabPanel on this STA thread
         var app = new System.Windows.Application();
 
-        // The new GUI is the default; --classic opens the old panel until every page is ported.
-        if (!Environment.GetCommandLineArgs().Contains("--classic"))
-        {
-            var studio = new Tailgrab.Studio.StudioWindow();
-            studio.PlayerSelected += serviceRegistryInstance.GetPlayerManager().TailgrabPanel_PlayerSelected;
-            app.Run(studio);
-            return;
-        }
+        // Fluent theme that follows the Windows light/dark setting, as in openlcr-studio.
+#pragma warning disable WPF0001
+        app.ThemeMode = System.Windows.ThemeMode.System;
+#pragma warning restore WPF0001
 
         // Load app-wide resource dictionaries
         app.Resources.MergedDictionaries.Add(
@@ -303,18 +299,7 @@ public class App
                 new Uri($"/tailgrab;component/src/Resources/localization.{userCulture.Name}.xaml", UriKind.Relative)));
         app.Resources.MergedDictionaries.Add(
             (System.Windows.ResourceDictionary)System.Windows.Application.LoadComponent(
-                new Uri("/tailgrab;component/src/Resources/ThemeResources.xaml", UriKind.Relative)));
-        app.Resources.MergedDictionaries.Add(
-            (System.Windows.ResourceDictionary)System.Windows.Application.LoadComponent(
-                new Uri("/tailgrab;component/src/Resources/ControlStyles.xaml", UriKind.Relative)));
-
-        // Verify all themes are properly loaded at runtime
-        int themeGaps = Tailgrab.Common.ThemeVerification.VerifyThemeCompleteness(app);
-        if (themeGaps > 0)
-        {
-            logger.Warn($"Theme verification detected {themeGaps} missing control type definitions. " +
-                       "Check Application resources and ControlStyles.xaml to ensure completeness.");
-        }
+                new Uri("/tailgrab;component/src/Resources/StudioTheme.xaml", UriKind.Relative)));
 
         var panel = new TailgrabPanel(serviceRegistryInstance);
 

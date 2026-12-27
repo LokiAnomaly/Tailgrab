@@ -10,29 +10,29 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Margin="0,20,0,20">
-        <TextBlock FontSize="14" FontWeight="Bold" Margin="0,0,0,10" Foreground="#333333"
+        <TextBlock FontSize="14" FontWeight="Bold" Margin="0,0,0,10" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                    Text="{DynamicResource SetupWizard.Step07.Title}"/>
 
-        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,20" Foreground="#666666"
+        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,20" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                    Text="{DynamicResource SetupWizard.Step07.Description}"/>
 
-        <Border Background="#F5F5F5" BorderBrush="#DDDDDD" BorderThickness="1" Padding="15" CornerRadius="4" Margin="0,0,0,15">
+        <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="15" CornerRadius="4" Margin="0,0,0,15">
             <StackPanel>
-                <TextBlock FontSize="12" FontWeight="Bold" Margin="0,0,0,10" Foreground="#333333"
+                <TextBlock FontSize="12" FontWeight="Bold" Margin="0,0,0,10" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                            Text="{DynamicResource SetupWizard.Step07.VersionInformationTitle}"/>
 
                 <StackPanel Margin="0,0,0,10">
-                    <TextBlock FontSize="11" Foreground="#666666" Margin="0,0,0,5">
+                    <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,5">
                         <Run FontWeight="Bold" Text="{DynamicResource SetupWizard.Step07.InstalledVersionLabel}"/> <Run x:Name="InstalledVersionText">1.1.6</Run>
                     </TextBlock>
-                    <TextBlock FontSize="11" Foreground="#666666" Margin="0,0,0,5">
+                    <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,5">
                         <Run FontWeight="Bold" Text="{DynamicResource SetupWizard.Step07.CurrentVersionLabel}"/> <Run x:Name="CurrentVersionText">1.1.6</Run>
                     </TextBlock>
                 </StackPanel>
 
-                <Separator Margin="0,10,0,10" Foreground="#DDDDDD"/>
+                <Separator Margin="0,10,0,10" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
-                <TextBlock FontSize="12" FontWeight="Bold" Margin="0,0,0,10" Foreground="#333333"
+                <TextBlock FontSize="12" FontWeight="Bold" Margin="0,0,0,10" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                            Text="{DynamicResource SetupWizard.Step07.ConfigurationStatusTitle}"/>
 
                 <StackPanel x:Name="ConfigStatusStackPanel" Margin="0,0,0,0">
@@ -41,23 +41,23 @@
             </StackPanel>
         </Border>
 
-        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="#666666"
+        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                    Text="{DynamicResource SetupWizard.Step07.CompletedStepsLabel}"/>
 
-        <ListBox x:Name="CompletedStepsListBox" Height="120" Margin="0,0,0,15" Background="White" BorderBrush="#CCCCCC" BorderThickness="1">
+        <ListBox x:Name="CompletedStepsListBox" Height="120" Margin="0,0,0,15" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <!-- Items will be added dynamically -->
         </ListBox>
 
-        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="#666666"
+        <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                    Text="{DynamicResource SetupWizard.Step07.FinishDescription}"/>
 
-        <Border Background="#E3F2FD" BorderBrush="#90CAF9" BorderThickness="1" Padding="10" CornerRadius="4">
-            <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="#1565C0"
+        <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Padding="10" CornerRadius="4">
+            <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                        Text="{DynamicResource SetupWizard.Step07.PreservationNote}"/>
         </Border>
 
         <Border Background="PaleVioletRed" BorderBrush="Red" BorderThickness="1" Padding="10" CornerRadius="4">
-            <TextBlock FontSize="11" FontWeight="Bold" TextWrapping="Wrap" Foreground="Yellow"
+            <TextBlock FontSize="11" FontWeight="Bold" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}"
                        Text="{DynamicResource SetupWizard.Step07.RestartWarning}"/>
         </Border>
     </StackPanel>
