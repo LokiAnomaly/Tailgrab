@@ -68,7 +68,7 @@ Title="Tailgrab Player Panel"
                         <Border Name="ItemBorder"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"
                                 Padding="{TemplateBinding Padding}">
                             <GridViewRowPresenter Columns="{TemplateBinding GridView.ColumnCollection}"
                                                   Content="{TemplateBinding Content}"
@@ -127,11 +127,11 @@ Title="Tailgrab Player Panel"
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <ToolBarTray IsLocked="True" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+            <ToolBarTray IsLocked="True" Background="Transparent">
                 <ToolBar>
                     <Button ToolTip="OSC Enabled" Click="ToolBarClick_OSCEnabled">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="16" Height="16" Fill="{Binding OscEnabledIndicatorColor}" Stroke="Black" StrokeThickness="1"/>
+                            <Control Style="{StaticResource Switch}" Tag="{Binding OscEnabledIndicatorColor}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <TextBlock Name="OSCEnablementText" Text="OSC Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
@@ -152,7 +152,7 @@ Title="Tailgrab Player Panel"
                         ValueChanged="Channel01VolumeSlider_ValueChanged"/>
                     <Button ToolTip="Mute" Click="ToolBarClick_Channel01Mute">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="16" Height="16" Fill="{Binding Channel01IndicatorColor}" Stroke="Black" StrokeThickness="1"/>
+                            <Control Style="{StaticResource Switch}" Tag="{Binding Channel01IndicatorColor}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <TextBlock Name="Channel01_MuteAudioText" Text="Unmuted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
@@ -173,7 +173,7 @@ Title="Tailgrab Player Panel"
                         ValueChanged="Channel02VolumeSlider_ValueChanged"/>
                     <Button ToolTip="Mute" Click="ToolBarClick_Channel02Mute">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="16" Height="16" Fill="{Binding Channel02IndicatorColor}" Stroke="Black" StrokeThickness="1"/>
+                            <Control Style="{StaticResource Switch}" Tag="{Binding Channel02IndicatorColor}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <TextBlock Name="Channel02_MuteAudioText" Text="Muted" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
@@ -185,7 +185,7 @@ Title="Tailgrab Player Panel"
                         Width="180" Margin="4,0,0,0"/>
                     <Button Name="TTSEnableButton" ToolTip="Enable TTS" Click="ToolBarClick_TTSEnablement">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="16" Height="16" Fill="{Binding TTSEnabledIndicatorColor}" Stroke="Black" StrokeThickness="1"/>
+                            <Control Style="{StaticResource Switch}" Tag="{Binding TTSEnabledIndicatorColor}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <TextBlock Name="TTSEnableText" Text="Enabled" VerticalAlignment="Center" Margin="4,0,0,0" FontWeight="Bold"/>
                         </StackPanel>
                     </Button>
@@ -201,6 +201,7 @@ Title="Tailgrab Player Panel"
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="172*"/>
                             <ColumnDefinition Width="357*"/>
+<ColumnDefinition Width="380"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -217,7 +218,7 @@ Title="Tailgrab Player Panel"
                             <Button Content="{DynamicResource UI.Tab.ActivePlayers.action.BanAvatars}" Click="ActiveBanAvatars_Click" Background="#C42B1C" Foreground="White" FontWeight="Bold" Margin="12,0,12,0" />
                         </StackPanel>
 
-                        <ListView Name="ActiveListView" ItemsSource="{Binding ActiveView}" SelectedItem="{Binding SelectedActive, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="2" PreviewMouseWheel="ActiveListView_PreviewMouseWheel">
+                        <ListView Name="ActiveListView" ItemsSource="{Binding ActiveView}" SelectedItem="{Binding SelectedActive, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="3" PreviewMouseWheel="ActiveListView_PreviewMouseWheel">
                             <ListView.ItemContainerStyle>
                                 <StaticResource ResourceKey="PlayerListViewItemStyle"/>
                             </ListView.ItemContainerStyle>
@@ -366,67 +367,33 @@ Title="Tailgrab Player Panel"
                                     </GridViewColumn>
 
                                     <!-- Actions column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.ActivePlayers.Column.Copy}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Copy}" Click="CopyPlayer_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
                                     <!-- Actions column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.ActivePlayers.Column.Rpt}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Report}" Click="ReportPlayer_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
                                     <!-- Ban column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.ActivePlayers.Column.Ban}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Ban}" Click="BanPlayer_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.ActivePlayers.Column.Groups}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
                                 </GridView>
                             </ListView.View>
                         </ListView>
 
-                        <GridSplitter Name="ActivePlayers_Horz"  Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
+                        <GridSplitter Name="ActivePlayers_Horz" Visibility="Collapsed"  Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
 
-                        <Grid Margin="0,0,0,6" Grid.Row="3" Grid.ColumnSpan="2">
+                        <Grid Grid.Column="2" Grid.RowSpan="4" Margin="8,0,0,0">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedActive}"><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Report}" Click="ReportPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Ban}" Click="BanPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" Name="ActivePlayerGridColumn"/>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Style="{StaticResource Card}"/>
-<ScrollViewer Grid.Column="0" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel>
                                     <Image Source="{Binding SelectedActive.ProfileUrl, Mode=OneWay}" 
                                            Width="100" 
@@ -456,13 +423,13 @@ Title="Tailgrab Player Panel"
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <GridSplitter Name="ActivePlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
+                            <GridSplitter Name="ActivePlayers_Vert" Visibility="Collapsed" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
 
-                            <Border Grid.Column="2" Style="{StaticResource Card}"/>
-<ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Border Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Row="2" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <TextBox Name="UserAlertsBox" TextWrapping="Wrap" Text="{Binding SelectedActive.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             </ScrollViewer>
-<TextBlock Grid.Column="2" Text="Select a player to see their history" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+<TextBlock Grid.Row="2" Grid.ColumnSpan="3" Text="Select a player to see their history" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
   <TextBlock.Style>
     <Style TargetType="TextBlock">
       <Setter Property="Visibility" Value="Collapsed"/>
@@ -484,6 +451,7 @@ Title="Tailgrab Player Panel"
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="172*"/>
                             <ColumnDefinition Width="357*"/>
+<ColumnDefinition Width="380"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -498,7 +466,7 @@ Title="Tailgrab Player Panel"
                             <Button Content="{DynamicResource UI.Tab.PastPlayers.Filter.Clear}" Click="PastClearFilter_Click"/>
                         </StackPanel>
 
-                        <ListView Name="PastListView" ItemsSource="{Binding PastView}" SelectedItem="{Binding SelectedPast, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="2">
+                        <ListView Name="PastListView" ItemsSource="{Binding PastView}" SelectedItem="{Binding SelectedPast, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="3">
                             <ListView.ItemContainerStyle>
                                 <StaticResource ResourceKey="PlayerListViewItemStyle"/>
                             </ListView.ItemContainerStyle>
@@ -648,68 +616,34 @@ Title="Tailgrab Player Panel"
                                     </GridViewColumn>
 
                                     <!-- Actions column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.PastPlayers.Column.Copy}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Copy}" Click="CopyPlayer_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
                                     <!-- Actions column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.PastPlayers.Column.Rpt}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Report}" Click="ReportPlayerPast_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
                                     <!-- Actions column -->
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.PastPlayers.Column.Ban}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Ban}" Click="BanPlayerPast_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
-                                    <GridViewColumn Width="92">
-                                        <GridViewColumn.Header>
-                                            <GridViewColumnHeader Content="{DynamicResource UI.Tab.PastPlayers.Column.Groups}" />
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Padding="4,2"/>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    
 
 
                                 </GridView>
                             </ListView.View>
                         </ListView>
 
-                        <GridSplitter Name="PastPlayers_Horz" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
+                        <GridSplitter Name="PastPlayers_Horz" Visibility="Collapsed" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
 
-                        <Grid Margin="0,0,0,6" Grid.Row="3" Grid.ColumnSpan="2">
+                        <Grid Grid.Column="2" Grid.RowSpan="4" Margin="8,0,0,0">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedPast}"><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Report}" Click="ReportPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Ban}" Click="BanPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" Name="PastPlayerGridColumn"/>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Style="{StaticResource Card}"/>
-<ScrollViewer Grid.Column="0" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel>
                                     <Image Source="{Binding SelectedPast.ProfileUrl, Mode=OneWay}" 
                                            Width="100" 
@@ -739,13 +673,13 @@ Title="Tailgrab Player Panel"
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <GridSplitter Name="PastPlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
+                            <GridSplitter Name="PastPlayers_Vert" Visibility="Collapsed" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
 
-                            <Border Grid.Column="2" Style="{StaticResource Card}"/>
-<ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <TextBox Name="UserAlertsBoxPast" Grid.Column="2" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            <Border Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Row="2" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBox Name="UserAlertsBoxPast" Grid.Row="2" Grid.ColumnSpan="3" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             </ScrollViewer>
-<TextBlock Grid.Column="2" Text="Select a player to see their history" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+<TextBlock Grid.Row="2" Grid.ColumnSpan="3" Text="Select a player to see their history" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center">
   <TextBlock.Style>
     <Style TargetType="TextBlock">
       <Setter Property="Visibility" Value="Collapsed"/>
@@ -1109,7 +1043,7 @@ Title="Tailgrab Player Panel"
                             </Grid>
                         </GroupBox>
 
-                        <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="ModerationDbGrid" Grid.Row="2" Grid.ColumnSpan="3" AutoGenerateColumns="False" 
+                        <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="ModerationDbGrid" Grid.Row="2" Grid.ColumnSpan="3" AutoGenerateColumns="False" 
                                   CanUserSortColumns="True" IsReadOnly="True" ItemsSource="{Binding ModerationDbView}" 
                                   SelectionChanged="ModerationDbGrid_SelectionChanged">
                             <DataGrid.Columns>
@@ -1267,7 +1201,7 @@ Title="Tailgrab Player Panel"
                                     </Grid>
                                 </GroupBox>
 
-                                <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="AvatarDbGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" 
+                                <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="AvatarDbGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" 
                                           ItemsSource="{Binding AvatarDbView}" CellEditEnding="AvatarDbGrid_CellEditEnding"  SelectionChanged="AvatarDbGrid_SelectionChanged" 
                                           Grid.ColumnSpan="3">
                                     <DataGrid.Columns>
@@ -1449,7 +1383,7 @@ Title="Tailgrab Player Panel"
                                     </Grid>
                                 </GroupBox>
 
-                                <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="GroupDbGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" 
+                                <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="GroupDbGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" 
                                           ItemsSource="{Binding GroupDbView}" CellEditEnding="GroupDbGrid_CellEditEnding" SelectionChanged="GroupDbGrid_SelectionChanged" Grid.ColumnSpan="3">
                                     <DataGrid.Columns>
                                         <DataGridTemplateColumn Header="{DynamicResource UI.Tab.KnownGroups.Column.Alert}" SortMemberPath="AlertType" Width="120">
@@ -1522,7 +1456,7 @@ Title="Tailgrab Player Panel"
                                             MinWidth="130"/>
                                 </StackPanel>
 
-                                <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserDbGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" ItemsSource="{Binding UserDbView}" CellEditEnding="UserDbGrid_CellEditEnding" Grid.ColumnSpan="3">
+                                <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserDbGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserSortColumns="True" IsReadOnly="False" ItemsSource="{Binding UserDbView}" CellEditEnding="UserDbGrid_CellEditEnding" Grid.ColumnSpan="3">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="{DynamicResource UI.Tab.KnownUsers.Column.DisplayName}" Binding="{Binding DisplayName}" SortMemberPath="DisplayName" Width="*" IsReadOnly="True" />
                                         <DataGridTemplateColumn Header="{DynamicResource UI.Tab.KnownUsers.Column.UserId}" SortMemberPath="UserId" Width="300">
@@ -1607,7 +1541,7 @@ Title="Tailgrab Player Panel"
 
                                         <TextBlock Grid.Row="0" Text="Line Handlers" FontWeight="Bold" Margin="0,0,0,4" />
 
-                                        <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Grid.Row="1" Name="HandlersDataGrid" 
+                                        <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Grid.Row="1" Name="HandlersDataGrid" 
                                                   AutoGenerateColumns="False" 
                                                   CanUserAddRows="False"
                                                   CanUserDeleteRows="False"
@@ -1700,7 +1634,7 @@ Title="Tailgrab Player Panel"
                                                     </StackPanel>
 
                                                     <!-- Actions List -->
-                                                    <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Grid.Row="1" Name="ActionsDataGrid" 
+                                                    <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Grid.Row="1" Name="ActionsDataGrid" 
                                                               AutoGenerateColumns="False"
                                                               CanUserAddRows="False"
                                                               CanUserDeleteRows="False"
@@ -3097,13 +3031,13 @@ Title="Tailgrab Player Panel"
 
                     <!-- Avatar List -->
                     <ScrollViewer Name="UserAvatarScrollViewer" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
-                        <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserAvatarDataGrid"
+                        <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserAvatarDataGrid"
                                   AutoGenerateColumns="False" 
                                   CanUserSortColumns="True" 
                                   IsReadOnly="False"
                                   CanUserAddRows="False"
-                                  Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
-                                  RowBackground="#FF1E1E1E"
+                                 
+                                 
                                   AlternatingRowBackground="#FF2D2D30"
                                   RowDetailsVisibilityMode="Visible"
                                   PreviewMouseWheel="UserAvatarDataGrid_PreviewMouseWheel">
@@ -3383,13 +3317,13 @@ Title="Tailgrab Player Panel"
                                       
                     <!-- Groups List -->
                     <ScrollViewer Name="UserGroupsScrollViewer" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
-                        <DataGrid GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserGroupsDataGrid"
+                        <DataGrid Background="Transparent" BorderThickness="0" RowBackground="Transparent" GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}" RowHeight="36" Name="UserGroupsDataGrid"
                                   AutoGenerateColumns="False" 
                                   CanUserSortColumns="True" 
                                   CanUserAddRows="False"
                                   IsReadOnly="False"
-                                  Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
-                                  RowBackground="#FF1E1E1E"
+                                 
+                                 
                                   AlternatingRowBackground="#FF2D2D30"
                                   RowDetailsVisibilityMode="Visible"
                                   PreviewMouseWheel="UserGroupsDataGrid_PreviewMouseWheel">
@@ -4109,7 +4043,7 @@ Title="Tailgrab Player Panel"
                               Name="TestImageAIEvalListView"
                               ItemsSource="{Binding TestImageAIEvalItems}"
                               Margin="0,0,0,12"
-                              Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                              Background="Transparent"
                               BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
                               ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListView.ItemTemplate>
@@ -4425,7 +4359,7 @@ Title="Tailgrab Player Panel"
         </Grid>
 
         <!-- #region Status Bar -->
-        <StatusBar Grid.Row="2" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+        <StatusBar Grid.Row="2" Background="Transparent" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
             <StatusBarItem HorizontalAlignment="Left">
                 <TextBlock>
                     <Run Text="{DynamicResource UI.StatusBar.Instaamce}"/>
