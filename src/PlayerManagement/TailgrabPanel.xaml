@@ -283,9 +283,9 @@ Title="Tailgrab Player Panel"
         </Grid>
 
         <Grid Margin="0" Grid.Row="1">
-            <TabControl x:Name="MainTabControl">
+            <TabControl x:Name="MainTabControl" Style="{StaticResource NavShell}">
                 <!-- #region Active Players Tab -->
-                <TabItem Header="{DynamicResource UI.Tab.ActivePlayers.Tab}" Name="ActivePlayersTab">
+                <TabItem Header="{DynamicResource UI.Tab.ActivePlayers.Tab}" Name="ActivePlayersTab" Tag="&#xE716;">
                     <Grid Name="ActivePlayerLayoutGrid">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="172*"/>
@@ -555,7 +555,7 @@ Title="Tailgrab Player Panel"
                 <!-- #endregion Active Players Tab -->
                 
                 <!-- #region Past Players Tab -->
-                <TabItem Header="{DynamicResource UI.Tab.PastPlayers.Tab}" Name="PastPlayersTab">
+                <TabItem Header="{DynamicResource UI.Tab.PastPlayers.Tab}" Name="PastPlayersTab" Tag="&#xE81C;">
                     <Grid Name="PastPlayerLayoutGrid">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="172*"/>
@@ -825,7 +825,7 @@ Title="Tailgrab Player Panel"
                 <!-- #endregion Past Players Tab -->
 
                 <!-- #region Prints Tab -->
-                <TabItem Header="{DynamicResource UI.Tab.Prints.Tab}" Name="PrintsTab">
+                <TabItem Header="{DynamicResource UI.Tab.Prints.Tab}" Name="PrintsTab" Tag="&#xE91B;">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="34*"/>
@@ -948,7 +948,7 @@ Title="Tailgrab Player Panel"
                 <!-- #endregion Prints Tab -->
 
                 <!-- #region Emoji Stickers Tab -->
-                <TabItem Header="{DynamicResource UI.Tab.EmojiStickers.Tab}" Name="EmojiStickersTab">
+                <TabItem Header="{DynamicResource UI.Tab.EmojiStickers.Tab}" Name="EmojiStickersTab" Tag="&#xE76E;">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="167*"/>
@@ -1071,7 +1071,7 @@ Title="Tailgrab Player Panel"
                 <!-- #endregion Emoji Stickers Tab -->
 
                 <!-- #region Moderation Reports Tab -->
-                <TabItem Header="{DynamicResource UI.Tab.ModerationReports.Tab}" Name="ModerationReportsTab">
+                <TabItem Header="{DynamicResource UI.Tab.ModerationReports.Tab}" Name="ModerationReportsTab" Tag="&#xE7C1;">
                     <Grid Name="ModerationReportsContainerGrid">
                         <!-- Main Content Grid -->
                         <Grid>
@@ -1201,8 +1201,8 @@ Title="Tailgrab Player Panel"
                 </TabItem>
                 <!-- #endregion Moderation Reports Tab -->
 
-                <TabItem Header="{DynamicResource UI.Tab.Config.Tab}" Name="ConfigTab">
-                    <TabControl x:Name="ConfigTabControl">
+                <TabItem Header="{DynamicResource UI.Tab.Config.Tab}" Name="ConfigTab" Tag="&#xE713;">
+                    <TabControl x:Name="ConfigTabControl" Style="{StaticResource SelectorBar}">
                         
                         <!-- #region Config / KnownAvatars Tab -->
                         <TabItem Header="{DynamicResource UI.Tab.KnownAvatars.Tab}" Name="KnownAvatarsTab">

@@ -6,20 +6,22 @@
          ======================================== -->
 
     <!-- Primary background colors -->
-    <SolidColorBrush x:Key="Brush.Window.Background" Color="#1E1E1E" />
-    <SolidColorBrush x:Key="Brush.Control.Background" Color="#2D2D30" />
-    <SolidColorBrush x:Key="Brush.Control.Foreground" Color="#E6E6E6" />
-    <SolidColorBrush x:Key="Brush.Border.Regular" Color="#1D2C37" />
+    <SolidColorBrush x:Key="Brush.Window.Background" Color="#202020" />
+    <SolidColorBrush x:Key="Brush.Control.Background" Color="#2B2B2B" />
+    <SolidColorBrush x:Key="Brush.Control.Foreground" Color="#F2F2F2" />
+    <SolidColorBrush x:Key="Brush.Border.Regular" Color="#3D3D3D" />
 
     <!-- Highlight/Selection colors -->
-    <SolidColorBrush x:Key="Brush.Highlight.Background" Color="#464670" />
-    <SolidColorBrush x:Key="Brush.Highlight.Foreground" Color="#C8C881" />
+    <SolidColorBrush x:Key="Brush.Highlight.Background" Color="#383838" />
+    <SolidColorBrush x:Key="Brush.Highlight.Foreground" Color="#FFFFFF" />
 
     <!-- Additional state colors -->
     <SolidColorBrush x:Key="Brush.Control.Disabled.Background" Color="#373738" />
     <SolidColorBrush x:Key="Brush.Control.Disabled.Foreground" Color="#828282" />
-    <SolidColorBrush x:Key="Brush.Control.MouseOver.Background" Color="#3C3C3F" />
-    <SolidColorBrush x:Key="Brush.Control.Pressed.Background" Color="#323236" />
+    <SolidColorBrush x:Key="Brush.Control.MouseOver.Background" Color="#333333" />
+    <SolidColorBrush x:Key="Brush.Control.Pressed.Background" Color="#272727" />
+
+    <SolidColorBrush x:Key="Brush.Accent" Color="#60CDFF" />
 
     <!-- Transparent borders -->
     <SolidColorBrush x:Key="Brush.Border.Transparent" Color="#00000000" />

@@ -153,7 +153,7 @@
         <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Padding" Value="12,5" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -162,7 +162,8 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            Padding="{TemplateBinding Padding}">
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="4">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </ControlTemplate>
@@ -425,7 +426,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="3,3,0,0"
+                                CornerRadius="4"
                                 Margin="2,0">
                             <ContentPresenter ContentSource="Header"
                                             VerticalAlignment="Center"
@@ -551,4 +552,83 @@
         <Setter Property="BorderThickness" Value="0" />
     </Style>
 
+
+    <!-- Navigation shell, ported from openlcr-studio -->
+    <Style x:Key="NavTabItem" TargetType="TabItem">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Fill" CornerRadius="4" Background="Transparent" Margin="4,2" Padding="0,8" Cursor="Hand">
+ <DockPanel>
+   <Rectangle x:Name="Pill" Width="3" Height="16" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource Brush.Accent}" Visibility="Hidden" />
+   <TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Margin="9,0,12,0" VerticalAlignment="Center" />
+   <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+ </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Control.MouseOver.Background}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Highlight.Background}" />
+                            <Setter TargetName="Pill" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SelectorTabItem" TargetType="TabItem">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Control.Foreground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Fill" CornerRadius="4" Background="Transparent" Margin="0,0,4,4" Padding="12,6,12,3" Cursor="Hand">
+ <StackPanel>
+   <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" />
+   <Rectangle x:Name="Pill" Width="16" Height="3" RadiusX="1.5" RadiusY="1.5" Margin="0,4,0,0" Fill="{DynamicResource Brush.Accent}" Visibility="Hidden" />
+ </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Control.MouseOver.Background}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Highlight.Background}" />
+                            <Setter TargetName="Pill" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="NavShell" TargetType="TabControl">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource NavTabItem}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Window.Background}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+<DockPanel Background="{TemplateBinding Background}">
+  <StackPanel DockPanel.Dock="Left" Width="220" IsItemsHost="True" Margin="0,8" />
+  <ContentPresenter ContentSource="SelectedContent" Margin="8" />
+</DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SelectorBar" TargetType="TabControl">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SelectorTabItem}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Window.Background}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+<DockPanel Background="{TemplateBinding Background}">
+  <WrapPanel DockPanel.Dock="Top" IsItemsHost="True" />
+  <ContentPresenter ContentSource="SelectedContent" />
+</DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
