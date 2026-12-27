@@ -385,12 +385,12 @@ Title="Tailgrab Player Panel"
 
                         <Grid Grid.Column="2" Grid.RowSpan="4" Margin="8,0,0,0">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedActive}"><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Report}" Click="ReportPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Ban}" Click="BanPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" Name="ActivePlayerGridColumn"/>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
+<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedActive}"><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Report}" Click="ReportPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Ban}" Click="BanPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.ActivePlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
 
                             <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
 <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -635,12 +635,12 @@ Title="Tailgrab Player Panel"
 
                         <Grid Grid.Column="2" Grid.RowSpan="4" Margin="8,0,0,0">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedPast}"><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Report}" Click="ReportPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Ban}" Click="BanPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" Name="PastPlayerGridColumn"/>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
+<WrapPanel Grid.ColumnSpan="3" DataContext="{Binding SelectedPast}"><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Copy}" Click="CopyPlayer_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Report}" Click="ReportPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Ban}" Click="BanPlayerPast_Click" Margin="0,0,6,6"/><Button Content="{DynamicResource UI.Tab.PastPlayers.Action.Groups}" Click="ActiveViewUserGroups_Click" Margin="0,0,6,6"/></WrapPanel>
 
                             <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource Card}"/>
 <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
