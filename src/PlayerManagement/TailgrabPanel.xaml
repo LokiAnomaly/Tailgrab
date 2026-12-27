@@ -58,58 +58,50 @@ Title="Tailgrab Player Panel"
 
         <!-- Reusable ListViewItem Style with Dynamic Colors -->
         <Style x:Key="PlayerListViewItemStyle" TargetType="{x:Type ListViewItem}">
-            <Setter Property="Background" Value="{Binding DataContext.NormalBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-            <Setter Property="Foreground" Value="{Binding DataContext.NormalForeground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
+            <!-- A class color marks the row (edge bar and light tint); text follows the theme so it stays readable -->
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
             <Setter Property="IsSelected" Value="{Binding IsSelected}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ListViewItem}">
-                        <Border Name="ItemBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"
-                                Padding="{TemplateBinding Padding}">
-                            <GridViewRowPresenter Columns="{TemplateBinding GridView.ColumnCollection}"
+                        <Grid Background="Transparent" Margin="0,1">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="4" Opacity="0.18"/>
+                            <Border x:Name="State" CornerRadius="4" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Visibility="Hidden"/>
+                            <Border Width="4" CornerRadius="2" HorizontalAlignment="Left" Margin="0,4" Background="{TemplateBinding Background}"/>
+                            <GridViewRowPresenter Margin="0,4" Columns="{TemplateBinding GridView.ColumnCollection}"
                                                   Content="{TemplateBinding Content}"
                                                   TextBlock.Foreground="{TemplateBinding Foreground}"/>
-                        </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="State" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="State" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="State" Property="BorderThickness" Value="1"/>
+                                <Setter TargetName="State" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
             <Style.Triggers>
-                <DataTrigger Binding="{Binding HighlightClass}" Value="Normal">
-                    <Setter Property="Background" Value="{Binding DataContext.NormalBackground, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.NormalForeground, RelativeSource={RelativeSource AncestorType=Window}}" />
-                </DataTrigger>
                 <DataTrigger Binding="{Binding HighlightClass}" Value="Friend">
-                    <Setter Property="Background" Value="{Binding DataContext.FriendBackground, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.FriendForeground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="Background" Value="{Binding DataContext.FriendBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding HighlightClass}" Value="Class01">
-                    <Setter Property="Background" Value="{Binding DataContext.Class01Background, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.Class01Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="Background" Value="{Binding DataContext.Class01Background, RelativeSource={RelativeSource AncestorType=Window}}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding HighlightClass}" Value="Class02">
-                    <Setter Property="Background" Value="{Binding DataContext.Class02Background, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.Class02Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="Background" Value="{Binding DataContext.Class02Background, RelativeSource={RelativeSource AncestorType=Window}}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding HighlightClass}" Value="Class03">
-                    <Setter Property="Background" Value="{Binding DataContext.Class03Background, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.Class03Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="Background" Value="{Binding DataContext.Class03Background, RelativeSource={RelativeSource AncestorType=Window}}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding HighlightClass}" Value="Class04">
-                    <Setter Property="Background" Value="{Binding DataContext.Class04Background, RelativeSource={RelativeSource AncestorType=Window}}" />
-                    <Setter Property="Foreground" Value="{Binding DataContext.Class04Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="Background" Value="{Binding DataContext.Class04Background, RelativeSource={RelativeSource AncestorType=Window}}"/>
                 </DataTrigger>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="{Binding DataContext.SelectedBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                    <Setter Property="Foreground" Value="{Binding DataContext.SelectedForeground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                </Trigger>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="{Binding DataContext.MouseOverBackground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                    <Setter Property="Foreground" Value="{Binding DataContext.MouseOverForeground, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                </Trigger>
             </Style.Triggers>
         </Style>
 
@@ -218,7 +210,7 @@ Title="Tailgrab Player Panel"
                             <Button Content="{DynamicResource UI.Tab.ActivePlayers.action.BanAvatars}" Click="ActiveBanAvatars_Click" Background="#C42B1C" Foreground="White" FontWeight="Bold" Margin="12,0,12,0" />
                         </StackPanel>
 
-                        <ListView Name="ActiveListView" ItemsSource="{Binding ActiveView}" SelectedItem="{Binding SelectedActive, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="3" PreviewMouseWheel="ActiveListView_PreviewMouseWheel">
+                        <ListView Name="ActiveListView" ItemsSource="{Binding ActiveView}" SelectedItem="{Binding SelectedActive, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="4" PreviewMouseWheel="ActiveListView_PreviewMouseWheel">
                             <ListView.ItemContainerStyle>
                                 <StaticResource ResourceKey="PlayerListViewItemStyle"/>
                             </ListView.ItemContainerStyle>
@@ -262,7 +254,7 @@ Title="Tailgrab Player Panel"
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border ClipToBounds="True" 
-                                                        Background="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=Background}"
+                                                        Background="Transparent"
                                                         ToolTip="{Binding UserTrust}"
                                                         Padding="4,2">
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -313,7 +305,7 @@ Title="Tailgrab Player Panel"
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border ClipToBounds="True" 
-                                                        Background="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=Background}"
+                                                        Background="Transparent"
                                                         Padding="4,2">
                                                     <ItemsControl ItemsSource="{Binding AlertMessages}">
                                                         <ItemsControl.ItemsPanel>
@@ -466,7 +458,7 @@ Title="Tailgrab Player Panel"
                             <Button Content="{DynamicResource UI.Tab.PastPlayers.Filter.Clear}" Click="PastClearFilter_Click"/>
                         </StackPanel>
 
-                        <ListView Name="PastListView" ItemsSource="{Binding PastView}" SelectedItem="{Binding SelectedPast, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="3">
+                        <ListView Name="PastListView" ItemsSource="{Binding PastView}" SelectedItem="{Binding SelectedPast, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="4">
                             <ListView.ItemContainerStyle>
                                 <StaticResource ResourceKey="PlayerListViewItemStyle"/>
                             </ListView.ItemContainerStyle>
@@ -511,7 +503,7 @@ Title="Tailgrab Player Panel"
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border ClipToBounds="True" 
-                                                        Background="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=Background}"
+                                                        Background="Transparent"
                                                         ToolTip="{Binding UserTrust}"
                                                         Padding="4,2">
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -562,7 +554,7 @@ Title="Tailgrab Player Panel"
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border ClipToBounds="True"
-                                                        Background="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=Background}"
+                                                        Background="Transparent"
                                                         Padding="4,2">
                                                     <ItemsControl ItemsSource="{Binding AlertMessages}">
                                                         <ItemsControl.ItemsPanel>
