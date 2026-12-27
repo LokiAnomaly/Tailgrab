@@ -611,6 +611,7 @@
                 <ControlTemplate TargetType="TabControl">
 <DockPanel Background="{TemplateBinding Background}">
   <StackPanel DockPanel.Dock="Left" Width="220" IsItemsHost="True" Margin="0,8" />
+  <TextBlock DockPanel.Dock="Top" Text="{Binding SelectedItem.Header, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Control.Foreground}" Margin="12,8,12,4" />
   <ContentPresenter ContentSource="SelectedContent" Margin="8" />
 </DockPanel>
                 </ControlTemplate>
@@ -627,6 +628,28 @@
   <WrapPanel DockPanel.Dock="Top" IsItemsHost="True" />
   <ContentPresenter ContentSource="SelectedContent" />
 </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Control.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Regular}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style TargetType="Hyperlink">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+    </Style>
+    <Style TargetType="ToolBar">
+        <Setter Property="Background" Value="{DynamicResource Brush.Window.Background}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolBar">
+                    <Border Background="{TemplateBinding Background}" Padding="4,6">
+                        <ToolBarPanel IsItemsHost="True" />
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

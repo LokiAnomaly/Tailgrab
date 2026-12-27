@@ -216,7 +216,7 @@ Title="Tailgrab Player Panel"
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <ToolBarTray>
+            <ToolBarTray IsLocked="True" Background="{DynamicResource Brush.Window.Background}">
                 <ToolBar>
                     <Button ToolTip="OSC Enabled" Click="ToolBarClick_OSCEnabled" Style="{StaticResource DarkThemeButton}">
                         <StackPanel Orientation="Horizontal">
@@ -303,7 +303,7 @@ Title="Tailgrab Player Panel"
                             <Button Content="{DynamicResource UI.Tab.ActivePlayers.Filter.Apply}" Click="ActiveApplyFilter_Click" Margin="0,0,6,0"/>
                             <Button Content="{DynamicResource UI.Tab.ActivePlayers.Filter.Clear}" Click="ActiveClearFilter_Click"/>
 
-                            <Button Content="{DynamicResource UI.Tab.ActivePlayers.action.BanAvatars}" Click="ActiveBanAvatars_Click" Background="Red" Foreground="White" FontWeight="Bold" Margin="12,0,12,0" />
+                            <Button Content="{DynamicResource UI.Tab.ActivePlayers.action.BanAvatars}" Click="ActiveBanAvatars_Click" Background="#C42B1C" Foreground="White" FontWeight="Bold" Margin="12,0,12,0" />
                         </StackPanel>
 
                         <ListView Name="ActiveListView" ItemsSource="{Binding ActiveView}" SelectedItem="{Binding SelectedActive, Mode=TwoWay}" Grid.ColumnSpan="2" Margin="0,26,0,0" Grid.RowSpan="2" PreviewMouseWheel="ActiveListView_PreviewMouseWheel">
@@ -505,7 +505,7 @@ Title="Tailgrab Player Panel"
                             </ListView.View>
                         </ListView>
 
-                        <GridSplitter Name="ActivePlayers_Horz"  Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="#FF3F3F46" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
+                        <GridSplitter Name="ActivePlayers_Horz"  Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
 
                         <Grid Margin="0,0,0,6" Grid.Row="3" Grid.ColumnSpan="2">
                             <Grid.ColumnDefinitions>
@@ -514,7 +514,8 @@ Title="Tailgrab Player Panel"
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <ScrollViewer Grid.Column="0" Margin="0,0,4,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Border Grid.Column="0" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Column="0" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel>
                                     <Image Source="{Binding SelectedActive.ProfileUrl, Mode=OneWay}" 
                                            Width="100" 
@@ -544,10 +545,11 @@ Title="Tailgrab Player Panel"
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <GridSplitter Name="ActivePlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="#FF3F3F46" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
+                            <GridSplitter Name="ActivePlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
 
-                            <ScrollViewer Grid.Column="2" Margin="0,0,4,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <TextBox Name="UserAlertsBox" TextWrapping="Wrap" Text="{Binding SelectedActive.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}" Background="#1E1E1E" Foreground="#FFE6E6E6" FontWeight="Bold"/>
+                            <Border Grid.Column="2" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBox Name="UserAlertsBox" TextWrapping="Wrap" Text="{Binding SelectedActive.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}" Background="Transparent" BorderThickness="0" Foreground="#FFE6E6E6"/>
                             </ScrollViewer>
                         </Grid>
                     </Grid>
@@ -775,7 +777,7 @@ Title="Tailgrab Player Panel"
                             </ListView.View>
                         </ListView>
 
-                        <GridSplitter Name="PastPlayers_Horz" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="#FF3F3F46" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
+                        <GridSplitter Name="PastPlayers_Horz" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="False" ResizeDirection="Rows" Grid.ColumnSpan="2" DragCompleted="GridSplitter_DragCompleted"/>
 
                         <Grid Margin="0,0,0,6" Grid.Row="3" Grid.ColumnSpan="2">
                             <Grid.ColumnDefinitions>
@@ -784,7 +786,8 @@ Title="Tailgrab Player Panel"
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <ScrollViewer Grid.Column="0" Margin="0,0,4,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <Border Grid.Column="0" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Column="0" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel>
                                     <Image Source="{Binding SelectedPast.ProfileUrl, Mode=OneWay}" 
                                            Width="100" 
@@ -814,10 +817,11 @@ Title="Tailgrab Player Panel"
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <GridSplitter Name="PastPlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="#FF3F3F46" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
+                            <GridSplitter Name="PastPlayers_Vert" Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="False" ResizeDirection="Columns" DragCompleted="GridSplitter_DragCompleted"/>
 
-                            <ScrollViewer Grid.Column="2" Margin="0,0,4,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <TextBox Name="UserAlertsBoxPast" Grid.Column="2" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="#1E1E1E" Foreground="#FFE6E6E6" FontWeight="Bold"/>
+                            <Border Grid.Column="2" Style="{StaticResource Card}"/>
+<ScrollViewer Grid.Column="2" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBox Name="UserAlertsBoxPast" Grid.Column="2" Height="auto" Margin="4,0,8,0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding SelectedPast.History, Mode=OneWay, FallbackValue='', TargetNullValue=''}"  Background="Transparent" BorderThickness="0" Foreground="#FFE6E6E6"/>
                             </ScrollViewer>
                         </Grid>
                     </Grid>
@@ -1239,7 +1243,7 @@ Title="Tailgrab Player Panel"
                                     <Button Content="{DynamicResource UI.Tab.KnownAvatars.Filter.PurgeNoneRecords}" 
                                             Click="AvatarPurgeNoneRecords_Click" 
                                             Margin="0,0,6,0" 
-                                            Background="Red" Foreground="White" FontWeight="Bold" 
+                                            Background="#C42B1C" Foreground="White" FontWeight="Bold" 
                                             Width="130"/>
                                 </StackPanel>
 
@@ -1287,7 +1291,7 @@ Title="Tailgrab Player Panel"
                                                    Name="ReportAvatarButton"
                                                    Click="ReportAvatarButton_Click" 
                                                    Margin="6,0,6,0" 
-                                                   Background="Red" Foreground="White" FontWeight="Bold" 
+                                                   Background="#C42B1C" Foreground="White" FontWeight="Bold" 
                                                    IsEnabled="False"/>
                                         </StackPanel>
 
@@ -1408,7 +1412,7 @@ Title="Tailgrab Player Panel"
                                     <Button Content="{DynamicResource UI.Tab.KnownGroups.Filter.PurgeNoneRecords}" 
                                             Click="GroupPurgeNoneRecords_Click" 
                                             Margin="0,0,6,0" 
-                                            Background="Red" Foreground="White" FontWeight="Bold"
+                                            Background="#C42B1C" Foreground="White" FontWeight="Bold"
                                             Width="130"/>
                                 </StackPanel>
 
@@ -1581,7 +1585,7 @@ Title="Tailgrab Player Panel"
                                     <Button Content="Purge Inactive Users" 
                                             Click="PurgeInactiveUsers_Click" 
                                             Margin="0,0,6,0" 
-                                            Background="Red" Foreground="White" FontWeight="Bold"
+                                            Background="#C42B1C" Foreground="White" FontWeight="Bold"
                                             Width="130"/>
                                 </StackPanel>
 
@@ -1834,7 +1838,7 @@ Title="Tailgrab Player Panel"
                                             <Button Content="{DynamicResource UI.Tab.Secrets.Group.VRCCredentials.Action.2FAReset}" 
                                                     Width="120" Margin="6,2" 
                                                     Click="Reset2FA_Click" 
-                                                    Background="Red" Foreground="White" FontWeight="Bold"/>
+                                                    Background="#C42B1C" Foreground="White" FontWeight="Bold"/>
                                         </StackPanel>
 
                                     </Grid>
@@ -2856,7 +2860,7 @@ Title="Tailgrab Player Panel"
                                                 Content="{DynamicResource UI.Tab.BanManagement.Group.Action.ReportUser}" 
                                                 Click="BanMgmtReportUser_Click" 
                                                 Width="80"
-                                                Background="Red" Foreground="White" FontWeight="Bold"
+                                                Background="#C42B1C" Foreground="White" FontWeight="Bold"
                                                 Padding="4,2"
                                                 Margin="0,0,8,0"/>
                                         <Button Grid.Row="0" Grid.Column="4" 

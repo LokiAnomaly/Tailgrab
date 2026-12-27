@@ -285,6 +285,15 @@ public class App
         // Start WPF application and show the TailgrabPanel on this STA thread
         var app = new System.Windows.Application();
 
+        // The new GUI is the default; --classic opens the old panel until every page is ported.
+        if (!Environment.GetCommandLineArgs().Contains("--classic"))
+        {
+            var studio = new Tailgrab.Studio.StudioWindow();
+            studio.PlayerSelected += serviceRegistryInstance.GetPlayerManager().TailgrabPanel_PlayerSelected;
+            app.Run(studio);
+            return;
+        }
+
         // Load app-wide resource dictionaries
         app.Resources.MergedDictionaries.Add(
             (System.Windows.ResourceDictionary)System.Windows.Application.LoadComponent(

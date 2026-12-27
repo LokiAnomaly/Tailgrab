@@ -1,0 +1,62 @@
+<Window x:Class="Tailgrab.Studio.StudioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tailgrab" Width="1200" Height="760" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen" FontSize="14" FontFamily="Segoe UI Variable Text, Segoe UI">
+  <Window.Resources>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="200"/>
+      <ColumnDefinition/>
+    </Grid.ColumnDefinitions>
+
+    <ListBox x:Name="Nav" Margin="4,8" BorderThickness="0" Background="Transparent" SelectionChanged="OnNavigate">
+      <ListBoxItem Content="Active players" IsSelected="True"/>
+      <ListBoxItem Content="Past players"/>
+    </ListBox>
+
+    <DockPanel Grid.Column="1" Margin="24,16">
+      <TextBlock x:Name="PageTitle" DockPanel.Dock="Top" Text="Active players" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,16"/>
+      <TextBox x:Name="Filter" DockPanel.Dock="Top" Margin="0,0,0,8" TextChanged="OnFilter" AutomationProperties.Name="Filter by name or avatar"
+               ToolTip="Filter by name or avatar"/>
+
+      <!-- Selected player -->
+      <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Height="220" Margin="0,8,0,0">
+        <DockPanel DataContext="{Binding SelectedItem, ElementName=Players}">
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="Copy user ID" Click="OnCopy" Margin="0,0,8,0"/>
+            <Button Content="Open profile" Click="OnOpenProfile"/>
+          </StackPanel>
+          <ScrollViewer>
+            <StackPanel>
+              <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding UserBio}" TextWrapping="Wrap" Margin="0,4"/>
+              <TextBlock Text="{Binding AIEval}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <ListView x:Name="Players" SelectionChanged="OnSelected">
+        <ListView.View>
+          <GridView>
+            <GridViewColumn Header="Name" Width="200" DisplayMemberBinding="{Binding DisplayName}"/>
+            <GridViewColumn Header="Avatar" Width="240" DisplayMemberBinding="{Binding AvatarName}"/>
+            <GridViewColumn Header="Trust" Width="110" DisplayMemberBinding="{Binding UserTrustClass}"/>
+            <GridViewColumn Header="Joined" Width="100" DisplayMemberBinding="{Binding InstanceStartTime, StringFormat=HH:mm:ss}"/>
+            <GridViewColumn Header="Alerts" Width="260" DisplayMemberBinding="{Binding AlertMessage}"/>
+          </GridView>
+        </ListView.View>
+      </ListView>
+    </DockPanel>
+  </Grid>
+</Window>
